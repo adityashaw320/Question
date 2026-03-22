@@ -2,10 +2,9 @@ import React from "react";
 import { motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-
+import TopicForm from "../components/TopicForm";
 
 const Notes = () => {
-
   const { userData } = useSelector((state) => state.user);
   const credit = userData?.credit || 0;
   const navigate = useNavigate();
@@ -32,29 +31,34 @@ const Notes = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-4">
-          <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm">
-           <motion.div
-                       onClick={() => {
-                         setShowCredit(!showCredit);
-                         setShowProfile(false);
-                       }}
-                       whileHover={{ scale: 1.07 }}
-                       whileTap={{ scale: 0.97 }}
-                       className="flex items-center gap-1 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm text-white font-medium shadow-md cursor-pointer">
-                       <span className="text-xl">💎</span>
-                       <span className="">{credit}</span>
-           
-                       <motion.span
-                         whileHover={{ scale: 1.2 }}
-                         whileTap={{ scale: 0.97 }}
-                         className="ml-2 h-5 w-5 flex items-center justify-center rounded-full bg-white  text-xs font-bold shadow-md">
-                         ➕
-                       </motion.span>
-                     </motion.div>
+        <div className="flex flex-wrap items-center gap-4">
+          <button className="flex items-center gap-1 px-3 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm">
+            <span className="text-xl">💎</span>
+            <span className="">{credit}</span>
+
+            <motion.span
+              onClick={() => navigate("/pricing")}
+              whileHover={{ scale: 1.2 }}
+              whileTap={{ scale: 0.97 }}
+              className="ml-2 h-5 w-5 flex items-center justify-center rounded-full bg-white  text-xs font-bold shadow-md">
+              ➕
+            </motion.span>
+          </button>
+
+          <button 
+          onClick={()=>navigate('/history')}
+          className="px-4 py-3 rounded-full bg-white/10 border border-white/20 text-white hover:bg-white/20 transition flex items-center gap-2">
+            📚 Your Notes
           </button>
         </div>
       </motion.header>
+
+      <motion.div
+      className="mb-12"
+      >
+        <TopicForm />
+      </motion.div>
+
     </div>
   );
 };
